@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abionan Cédric — Développeur Web &amp; Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#5B6FE8;
+    --violet:#8B5CF6;
+    --corail:#FF8966;
+    --ink:#1A1B2E;
+    --ink-soft:#4B4D6B;
+    --lavande:#F5F4FB;
+    --peche:#FFF3EC;
+    --blanc:#FFFFFF;
+    --line: rgba(26,27,46,0.10);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--lavande);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    cursor:default;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    letter-spacing:-0.01em;
+    font-weight:600;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.03em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--violet);color:#fff;}
+
+  .grad-text{
+    background:linear-gradient(100deg,var(--indigo),var(--violet));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+
+  /* ---------- Star cursor trail (signature element) ---------- */
+  .star-particle{
+    position:fixed;
+    z-index:999;
+    pointer-events:none;
+    width:10px;height:10px;
+    opacity:0.9;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:26px 6vw;
+    backdrop-filter:blur(12px);
+    background:rgba(245,244,251,0.7);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, background .3s;
+  }
+  nav.scrolled{
+    background:rgba(245,244,251,0.92);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    font-size:19px;
+    font-family:'Fraunces',serif;
+  }
+  .logo .star-mark{width:20px;height:20px;}
+  .nav-links{
+    display:flex;
+    gap:38px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .nav-links a{transition:color .25s; position:relative;}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:-6px;
+    width:0;height:1.5px;
+    background:var(--corail);
+    transition:width .25s;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:13px;
+    font-weight:600;
+    padding:11px 22px;
+    border-radius:30px;
+    background:var(--ink);
+    color:var(--lavande);
+    transition:transform .25s, background .25s;
+  }
+  .nav-cta:hover{
+    background:var(--corail);
+    transform:translateY(-1px);
+  }
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s cubic-bezier(.21,.6,.27,1), transform .7s cubic-bezier(.21,.6,.27,1);
+  }
+  .reveal.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-stagger > *{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s cubic-bezier(.21,.6,.27,1), transform .6s cubic-bezier(.21,.6,.27,1);
+  }
+  .reveal-stagger.in-view > *{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-stagger.in-view > *:nth-child(1){transition-delay:0s;}
+  .reveal-stagger.in-view > *:nth-child(2){transition-delay:.08s;}
+  .reveal-stagger.in-view > *:nth-child(3){transition-delay:.16s;}
+  .reveal-stagger.in-view > *:nth-child(4){transition-delay:.24s;}
+  .reveal-stagger.in-view > *:nth-child(5){transition-delay:.32s;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 6vw;
+    overflow:hidden;
+  }
+  @keyframes floatBlob{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(-18px,22px) scale(1.06); }
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(22px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .hero-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.5;
+    z-index:0;
+  }
+  .blob-1{
+    width:520px;height:520px;
+    background:radial-gradient(circle, var(--violet), transparent 70%);
+    top:-180px; right:-120px;
+    animation:floatBlob 14s ease-in-out infinite;
+  }
+  .blob-2{
+    width:380px;height:380px;
+    background:radial-gradient(circle, var(--corail), transparent 70%);
+    bottom:-100px; left:-80px;
+    opacity:0.35;
+    animation:floatBlob 11s ease-in-out infinite reverse;
+  }
+
+  .eyebrow{
+    position:relative; z-index:1;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--ink-soft);
+    font-size:13px;
+    margin-bottom:26px;
+    animation:fadeUp .7s ease-out both;
+  }
+  .eyebrow .pulse{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--corail);
+    box-shadow:0 0 0 0 rgba(255,137,102,0.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,137,102,0.5);}
+    70%{box-shadow:0 0 0 9px rgba(255,137,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,137,102,0);}
+  }
+  .hero h1{
+    position:relative; z-index:1;
+    font-size:clamp(44px,8.4vw,108px);
+    font-weight:600;
+    line-height:1.0;
+    max-width:980px;
+    animation:fadeUp .8s ease-out .08s both;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+  }
+  .hero p.lead{
+    position:relative; z-index:1;
+    margin-top:30px;
+    max-width:540px;
+    font-size:18px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    animation:fadeUp .8s ease-out .16s both;
+  }
+  .hero-actions{
+    position:relative; z-index:1;
+    display:flex;
+    gap:16px;
+    margin-top:42px;
+    flex-wrap:wrap;
+    animation:fadeUp .8s ease-out .24s both;
+  }
+  .btn{
+    padding:15px 28px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--lavande);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    background:var(--corail);
+    box-shadow:0 14px 30px -10px rgba(255,137,102,0.5);
+  }
+  .btn-ghost{
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--lavande);}
+
+  .hero-stack{
+    position:relative; z-index:1;
+    display:flex;
+    gap:50px;
+    margin-top:80px;
+    flex-wrap:wrap;
+    animation:fadeUp .8s ease-out .32s both;
+  }
+  .stack-item .label{
+    margin-top:6px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .stack-item strong{
+    display:block;
+    font-size:30px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    position:relative;
+    padding:130px 6vw;
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-bottom:60px;
+    flex-wrap:wrap;
+  }
+  .section-tag{
+    font-size:13px;
+    color:var(--corail);
+    margin-bottom:14px;
+    display:block;
+    font-weight:500;
+  }
+  .section-head h2{
+    font-size:clamp(32px,4.2vw,52px);
+  }
+  .section-head .desc{
+    max-width:340px;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.6;
+  }
+
+  /* ---------- About (white) ---------- */
+  .about{background:var(--blanc);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:80px;
+    align-items:start;
+  }
+  .about-grid p{
+    font-size:18px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin-bottom:20px;
+  }
+  .about-grid p strong{color:var(--ink); font-weight:600;}
+
+  .skill-card{
+    background:var(--lavande);
+    border-radius:20px;
+    padding:32px;
+  }
+  .skill-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-row .name{font-weight:600;font-size:15px;}
+  .skill-row .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:46px;}
+  }
+
+  /* ---------- Projects (peach) ---------- */
+  .projects{background:var(--peche);}
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .project-card{
+    position:relative;
+    background:var(--blanc);
+    border-radius:24px;
+    overflow:hidden;
+    transition:transform .4s cubic-bezier(.21,.6,.27,1), box-shadow .4s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 28px 54px -20px rgba(26,27,46,0.2);
+  }
+  .project-preview{
+    position:relative;
+    height:200px;
+    overflow:hidden;
+  }
+  .project-preview svg{
+    width:100%;
+    height:100%;
+    display:block;
+    transition:transform .5s cubic-bezier(.21,.6,.27,1);
+  }
+  .project-card:hover .project-preview svg{
+    transform:scale(1.045);
+  }
+  .project-body{
+    padding:28px 32px 32px;
+  }
+  .project-card .swatch{
+    width:42px;height:42px;
+    border-radius:12px;
+    margin-bottom:18px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px -8px rgba(26,27,46,0.25);
+    transition:transform .4s cubic-bezier(.34,1.4,.64,1);
+  }
+  .project-card:hover .swatch{
+    transform:rotate(-8deg) scale(1.08);
+  }
+  .project-card .swatch svg{width:20px;height:20px;}
+  .project-card .hash{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:8px;
+  }
+  .project-card h3{
+    font-size:25px;
+    margin-bottom:8px;
+  }
+  .project-card .ptype{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .project-tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .project-tags span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:8px;
+    background:var(--lavande);
+    color:var(--ink-soft);
+    transition:background .25s, color .25s;
+  }
+  .project-card:hover .project-tags span{
+    background:var(--ink);
+    color:var(--lavande);
+  }
+  .swatch-indigo{background:linear-gradient(135deg,var(--indigo),var(--violet));}
+  .swatch-corail{background:linear-gradient(135deg,var(--corail),#FFB199);}
+  .swatch-violet{background:linear-gradient(135deg,var(--violet),#B49BFA);}
+  .swatch-mix{background:linear-gradient(135deg,var(--indigo),var(--corail));}
+
+  @media (max-width:860px){
+    .project-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Process (lavande) ---------- */
+  .process{background:var(--lavande);}
+  .process-track{
+    display:flex;
+    flex-direction:column;
+  }
+  .process-row{
+    display:grid;
+    grid-template-columns:140px 1fr 2fr;
+    gap:30px;
+    align-items:center;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+  }
+  .process-track .process-row:last-child{border-bottom:1px solid var(--line);}
+  .process-row .hash{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--corail);
+  }
+  .process-row h3{font-size:22px;}
+  .process-row p{font-size:15px;color:var(--ink-soft);line-height:1.6;}
+  @media (max-width:760px){
+    .process-row{grid-template-columns:1fr; gap:10px;}
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:linear-gradient(135deg, var(--indigo), var(--violet) 75%);
+    color:var(--lavande);
+    border-radius:40px;
+    margin:0 4vw 4vw;
+    padding:110px 6vw;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .contact .star-deco{
+    position:absolute;
+    right:-30px;top:50%;
+    transform:translateY(-50%);
+    opacity:0.5;
+    width:300px;
+  }
+  .contact .section-tag{color:var(--corail);}
+  .contact h2{
+    font-size:clamp(34px,6vw,64px);
+    max-width:780px;
+    margin:0 auto 24px;
+    line-height:1.08;
+    color:#fff;
+  }
+  .contact p{
+    color:rgba(245,244,251,0.7);
+    font-size:17px;
+    margin-bottom:40px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .contact .btn-light{
+    background:var(--lavande);
+    color:var(--ink);
+  }
+  .contact .btn-light:hover{
+    background:var(--corail);
+    color:#fff;
+    transform:translateY(-2px);
+  }
+  .contact .btn-outline{
+    border:1.5px solid rgba(245,244,251,0.4);
+    color:var(--lavande);
+  }
+  .contact .btn-outline:hover{background:rgba(245,244,251,0.1);}
+
+  footer{
+    padding:30px 6vw 50px;
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (max-width:760px){
+    section{padding:90px 6vw;}
+    .contact{padding:80px 6vw; border-radius:28px;}
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+    .star-particle{display:none;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--corail);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <svg class="star-mark" viewBox="0 0 24 24" fill="none">
+      <g stroke="#8B5CF6" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="2" x2="12" y2="9"/>
+        <line x1="12" y1="15" x2="12" y2="22"/>
+        <line x1="2" y1="12" x2="9" y2="12"/>
+        <line x1="15" y1="12" x2="22" y2="12"/>
+      </g>
+      <circle cx="12" cy="12" r="2.6" fill="#5B6FE8"/>
+    </svg>
+    Cédric ABIONAN
+  </div>
+  <div class="nav-links">
+    <a href="#about">À propos</a>
+    <a href="#work">Projets</a>
+    <a href="#process">Méthode</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Discutons →</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+
+  <div class="eyebrow mono">
+    <span class="pulse"></span>
+    DISPONIBLE POUR NOUVEAUX PROJETS
+  </div>
+  <h1>Développeur<br>Web &amp; <em class="grad-text">Mobile</em></h1>
+  <p class="lead">Je conçois et code des produits numériques clairs et performants — du dashboard métier à l'application mobile, en passant par les sites qui convertissent.</p>
+
+  <div class="hero-actions">
+    <a href="#work" class="btn btn-primary">Voir mes projets</a>
+    <a href="#contact" class="btn btn-ghost">Me contacter</a>
+  </div>
+
+  <div class="hero-stack">
+    <div class="stack-item">
+      <strong>5+</strong>
+      <div class="label">ans d'expérience</div>
+    </div>
+    <div class="stack-item">
+      <strong>30+</strong>
+      <div class="label">projets livrés</div>
+    </div>
+    <div class="stack-item">
+      <strong>Laravel · React</strong>
+      <div class="label">stack principale</div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">// À PROPOS</span>
+      <h2>Du besoin métier<br>au code en prod.</h2>
+    </div>
+    <p class="desc">Une approche pragmatique : comprendre le problème avant d'ouvrir l'éditeur.</p>
+  </div>
+
+  <div class="about-grid reveal">
+    <div>
+      <p>Je m'appelle <strong>Cédric ABIONAN</strong>, développeur web et mobile basé au Bénin. Je construis des applications complètes — back-end robuste, interfaces soignées — pour des besoins concrets : gestion RH et paie, supervision et sécurité, outils internes métier.</p>
+      <p>Mon travail couvre tout le cycle : modélisation des données, génération de rapports (PDF, exports), tableaux de bord temps réel, et interfaces pensées pour les utilisateurs finaux, pas pour impressionner un portfolio.</p>
+      <p>Je travaille principalement en <strong>Laravel / PHP</strong> côté serveur, et en <strong>HTML/CSS/JS moderne</strong> ou React côté client, avec une attention particulière aux détails d'interface et à la fiabilité du code livré.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-row">
+        <span class="name">Back-end</span>
+        <span class="tag">LARAVEL · PHP · MYSQL</span>
+      </div>
+      <div class="skill-row">
+        <span class="name">Front-end</span>
+        <span class="tag">JS · BLADE · TAILWIND</span>
+      </div>
+      <div class="skill-row">
+        <span class="name">Rapports &amp; documents</span>
+        <span class="tag">DOMPDF · EXPORTS</span>
+      </div>
+      <div class="skill-row">
+        <span class="name">Mobile</span>
+        <span class="tag">APPS HYBRIDES</span>
+      </div>
+      <div class="skill-row">
+        <span class="name">Dashboards temps réel</span>
+        <span class="tag">AJAX · DATATABLES</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="projects">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">// PROJETS</span>
+      <h2>Quelques réalisations<br>récentes.</h2>
+    </div>
+    <p class="desc">Chaque carte est un projet qui a résolu un vrai problème métier.</p>
+  </div>
+
+  <div class="project-grid">
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="200" fill="#15162a"/>
+          <rect x="0" y="0" width="100" height="200" fill="#1f2140"/>
+          <rect x="14" y="18" width="72" height="8" rx="2" fill="#5B6FE8"/>
+          <rect x="14" y="40" width="60" height="34" rx="6" fill="#2a2c52"/>
+          <rect x="14" y="82" width="60" height="34" rx="6" fill="#2a2c52"/>
+          <rect x="14" y="124" width="60" height="34" rx="6" fill="#2a2c52"/>
+          <circle cx="24" cy="57" r="4" fill="#FF8966"/>
+          <circle cx="24" cy="99" r="4" fill="#5B6FE8"/>
+          <circle cx="24" cy="141" r="4" fill="#8B5CF6"/>
+          <rect x="116" y="18" width="270" height="92" rx="8" fill="#1f2140"/>
+          <rect x="130" y="32" width="80" height="6" rx="3" fill="#5B6FE8"/>
+          <path d="M130 95 L160 70 L185 85 L215 50 L245 78 L270 60 L300 92 L330 65 L360 88" stroke="#8B5CF6" stroke-width="2" fill="none"/>
+          <rect x="116" y="122" width="130" height="60" rx="8" fill="#1f2140"/>
+          <rect x="130" y="136" width="50" height="6" rx="3" fill="#FF8966"/>
+          <rect x="130" y="152" width="100" height="5" rx="2.5" fill="#33345a"/>
+          <rect x="130" y="164" width="80" height="5" rx="2.5" fill="#33345a"/>
+          <rect x="256" y="122" width="130" height="60" rx="8" fill="#1f2140"/>
+          <circle cx="290" cy="152" r="18" stroke="#5B6FE8" stroke-width="3" fill="none"/>
+          <circle cx="290" cy="152" r="18" stroke="#FF8966" stroke-width="3" stroke-dasharray="40 70" fill="none"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="swatch swatch-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <span class="hash mono">#a1f9c2</span>
+        <h3>Sentinel Security</h3>
+        <div class="ptype">Dashboard de surveillance par drones</div>
+        <div class="project-tags">
+          <span>HTML/JS</span>
+          <span>Vidéo sync</span>
+          <span>GPS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="200" fill="#FFF9F5"/>
+          <rect x="0" y="0" width="400" height="40" fill="#FFFFFF"/>
+          <rect x="18" y="14" width="90" height="12" rx="3" fill="#1A1B2E"/>
+          <rect x="300" y="12" width="82" height="16" rx="8" fill="#FF8966"/>
+          <rect x="18" y="56" width="364" height="28" rx="6" fill="#FFFFFF"/>
+          <rect x="30" y="65" width="60" height="10" rx="2" fill="#9a9bb5"/>
+          <rect x="160" y="65" width="50" height="10" rx="2" fill="#9a9bb5"/>
+          <rect x="280" y="65" width="70" height="10" rx="2" fill="#9a9bb5"/>
+          <rect x="18" y="92" width="364" height="26" rx="6" fill="#FFFFFF"/>
+          <circle cx="34" cy="105" r="6" fill="#5B6FE8"/>
+          <rect x="50" y="100" width="80" height="9" rx="2" fill="#3a3c5a"/>
+          <rect x="160" y="100" width="50" height="9" rx="2" fill="#3a3c5a"/>
+          <rect x="290" y="98" width="60" height="13" rx="6" fill="#FFE3D6"/>
+          <rect x="18" y="124" width="364" height="26" rx="6" fill="#FFFFFF"/>
+          <circle cx="34" cy="137" r="6" fill="#8B5CF6"/>
+          <rect x="50" y="132" width="80" height="9" rx="2" fill="#3a3c5a"/>
+          <rect x="160" y="132" width="50" height="9" rx="2" fill="#3a3c5a"/>
+          <rect x="290" y="130" width="60" height="13" rx="6" fill="#E4E1FB"/>
+          <rect x="18" y="156" width="364" height="26" rx="6" fill="#FFFFFF"/>
+          <circle cx="34" cy="169" r="6" fill="#FF8966"/>
+          <rect x="50" y="164" width="80" height="9" rx="2" fill="#3a3c5a"/>
+          <rect x="160" y="164" width="50" height="9" rx="2" fill="#3a3c5a"/>
+          <rect x="290" y="162" width="60" height="13" rx="6" fill="#FFE3D6"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="swatch swatch-corail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+        </div>
+        <span class="hash mono">#7d3b81</span>
+        <h3>Système RH — Heures Supp</h3>
+        <div class="ptype">Gestion des heures supplémentaires &amp; paie</div>
+        <div class="project-tags">
+          <span>Laravel</span>
+          <span>DataTables</span>
+          <span>PDF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="200" fill="#F7F6FD"/>
+          <rect x="18" y="16" width="115" height="80" rx="10" fill="#FFFFFF"/>
+          <circle cx="76" cy="50" r="22" stroke="#8B5CF6" stroke-width="5" fill="none"/>
+          <circle cx="76" cy="50" r="22" stroke="#5B6FE8" stroke-width="5" stroke-dasharray="60 80" fill="none"/>
+          <rect x="56" y="80" width="40" height="6" rx="3" fill="#3a3c5a"/>
+          <rect x="146" y="16" width="115" height="80" rx="10" fill="#FFFFFF"/>
+          <rect x="160" y="68" width="14" height="20" fill="#5B6FE8" rx="2"/>
+          <rect x="180" y="52" width="14" height="36" fill="#8B5CF6" rx="2"/>
+          <rect x="200" y="60" width="14" height="28" fill="#5B6FE8" rx="2"/>
+          <rect x="220" y="40" width="14" height="48" fill="#FF8966" rx="2"/>
+          <rect x="160" y="28" width="50" height="6" rx="3" fill="#3a3c5a"/>
+          <rect x="274" y="16" width="108" height="80" rx="10" fill="#FFFFFF"/>
+          <rect x="288" y="28" width="50" height="6" rx="3" fill="#3a3c5a"/>
+          <rect x="288" y="48" width="80" height="8" rx="4" fill="#E4E1FB"/>
+          <rect x="288" y="48" width="55" height="8" rx="4" fill="#8B5CF6"/>
+          <rect x="288" y="64" width="80" height="8" rx="4" fill="#FFE3D6"/>
+          <rect x="288" y="64" width="35" height="8" rx="4" fill="#FF8966"/>
+          <rect x="18" y="106" width="364" height="76" rx="10" fill="#FFFFFF"/>
+          <rect x="34" y="120" width="70" height="6" rx="3" fill="#3a3c5a"/>
+          <path d="M34 165 L70 140 L100 158 L140 122 L175 150 L210 130 L250 162 L290 135 L330 155 L366 128" stroke="#5B6FE8" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="swatch swatch-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 17l4-8 4 5 3-4 4 7"/></svg>
+        </div>
+        <span class="hash mono">#e25a90</span>
+        <h3>Stats Pointage Biométrique</h3>
+        <div class="ptype">Dashboard temps réel multi-lecteurs</div>
+        <div class="project-tags">
+          <span>AJAX</span>
+          <span>SVG live</span>
+          <span>Laravel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-preview">
+        <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="200" fill="#13131f"/>
+          <rect x="0" y="0" width="400" height="36" fill="#1a1a2c"/>
+          <rect x="16" y="13" width="60" height="10" rx="3" fill="#FF8966"/>
+          <circle cx="370" cy="18" r="5" fill="#5B6FE8"/>
+          <rect x="16" y="50" width="178" height="56" rx="8" fill="#1f1f33" stroke="#FF8966" stroke-width="1.5"/>
+          <rect x="28" y="60" width="10" height="10" rx="5" fill="#FF8966"/>
+          <rect x="44" y="62" width="70" height="7" rx="2" fill="#e8e8f0"/>
+          <rect x="28" y="80" width="140" height="6" rx="2" fill="#5a5a72"/>
+          <rect x="28" y="90" width="90" height="6" rx="2" fill="#5a5a72"/>
+          <rect x="206" y="50" width="178" height="56" rx="8" fill="#1f1f33" stroke="#5B6FE8" stroke-width="1.5"/>
+          <rect x="218" y="60" width="10" height="10" rx="5" fill="#5B6FE8"/>
+          <rect x="234" y="62" width="70" height="7" rx="2" fill="#e8e8f0"/>
+          <rect x="218" y="80" width="140" height="6" rx="2" fill="#5a5a72"/>
+          <rect x="218" y="90" width="100" height="6" rx="2" fill="#5a5a72"/>
+          <rect x="16" y="118" width="368" height="64" rx="8" fill="#1f1f33"/>
+          <path d="M30 165 L60 140 L90 155 L120 110 L150 145 L180 125 L210 160 L240 130 L270 150 L300 115 L330 148 L360 135" stroke="#8B5CF6" stroke-width="2" fill="none"/>
+          <circle cx="120" cy="110" r="4" fill="#FF8966"/>
+          <circle cx="300" cy="115" r="4" fill="#FF8966"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="swatch swatch-mix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l3 6 6 1-4.5 4.5L17.5 20 12 17l-5.5 3 1-6.5L3 9l6-1z"/></svg>
+        </div>
+        <span class="hash mono">#b04f1e</span>
+        <h3>AEGIS</h3>
+        <div class="ptype">Plateforme de détection &amp; suivi d'incidents</div>
+        <div class="project-tags">
+          <span>Blade</span>
+          <span>JSON logs</span>
+          <span>Dark UI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">// MÉTHODE</span>
+      <h2>Comment je travaille.</h2>
+    </div>
+    <p class="desc">Pas de boîte noire : un process simple, répété sur chaque projet.</p>
+  </div>
+
+  <div class="process-track reveal-stagger">
+    <div class="process-row">
+      <span class="hash">#01-brief</span>
+      <h3>Cadrage</h3>
+      <p>Comprendre le besoin réel, les contraintes techniques et les utilisateurs finaux avant toute ligne de code.</p>
+    </div>
+    <div class="process-row">
+      <span class="hash">#02-build</span>
+      <h3>Construction</h3>
+      <p>Architecture back-end solide, interfaces soignées, livraisons par fichiers complets et fonctionnels.</p>
+    </div>
+    <div class="process-row">
+      <span class="hash">#03-test</span>
+      <h3>Vérification</h3>
+      <p>Tests sur les cas réels, ajustements rapides, attention aux détails d'affichage et de comportement.</p>
+    </div>
+    <div class="process-row">
+      <span class="hash">#04-ship</span>
+      <h3>Livraison</h3>
+      <p>Mise en production, documentation claire, disponibilité pour les ajustements post-lancement.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-wrap">
+  <div class="contact reveal">
+    <svg class="star-deco" viewBox="0 0 200 200" fill="none">
+      <g stroke="#FF8966" stroke-width="2">
+        <line x1="100" y1="0" x2="100" y2="70"/>
+        <line x1="100" y1="130" x2="100" y2="200"/>
+        <line x1="0" y1="100" x2="70" y2="100"/>
+        <line x1="130" y1="100" x2="200" y2="100"/>
+      </g>
+      <circle cx="100" cy="100" r="14" fill="#8B5CF6"/>
+      <circle cx="100" cy="100" r="50" stroke="white" stroke-width="1" opacity="0.3"/>
+      <circle cx="100" cy="100" r="80" stroke="white" stroke-width="1" opacity="0.15"/>
+    </svg>
+
+    <h2>Un projet en tête ?<br>Parlons-en.</h2>
+    <p>Réponse rapide, sans détour.</p>
+
+    <div class="contact-links">
+      <a href="mailto:cedricabionan@gmail.com" class="btn btn-light">cedricabionan@gmail.com</a>
+      <a href="tel:+22901976054 78" class="btn btn-outline">+229 01 97 60 54 78</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Abionan Cédric</span>
+  <span class="mono">www.cedricferabientot.com</span>
+</footer>
+
+<script>
+  // Scroll reveal animations
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Signature element: star-trail cursor companion
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    let lastTime = 0;
+    const colors = ['#5B6FE8','#8B5CF6','#FF8966'];
+    document.addEventListener('mousemove', (e)=>{
+      const now = Date.now();
+      if(now - lastTime < 30) return;
+      lastTime = now;
+      const star = document.createElement('div');
+      star.className = 'star-particle';
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      star.innerHTML = `<svg viewBox="0 0 24 24" fill="none"><g stroke="${color}" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/></g></svg>`;
+      star.style.left = (e.clientX - 5) + 'px';
+      star.style.top = (e.clientY - 5) + 'px';
+      document.body.appendChild(star);
+
+      let opacity = 0.9, scale = 1;
+      const anim = setInterval(()=>{
+        opacity -= 0.05;
+        scale += 0.04;
+        star.style.opacity = opacity;
+        star.style.transform = `scale(${scale}) rotate(${scale*30}deg)`;
+        if(opacity <= 0){
+          clearInterval(anim);
+          star.remove();
+        }
+      }, 30);
+    });
+  }
+</script>
+
+</body>
+</html>
