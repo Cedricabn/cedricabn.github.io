@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Portfolio de Cédric ABIONAN, développeur web full-stack spécialisé en Laravel, PHP et applications de gestion.">
-<title>Cédric ABIONAN — Développeur Web Full-Stack</title>
+<title>Cédric ABIONAN | Développeur Web Full-Stack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -960,8 +960,30 @@
       text-align:center;
     }
     .hero-name{text-align:center;}
+    .hero p.lead{
+      margin-left:auto;
+      margin-right:auto;
+      text-align:center;
+    }
+    .hero-actions{
+      justify-content:center;
+    }
+    .hero-stack{
+      justify-content:center;
+      text-align:center;
+    }
+    .stack-item{
+      text-align:center;
+    }
     .desktop-title-line{display:none;}
     .mobile-title-line{display:block;}
+    .contact-layout{
+      grid-template-columns:1fr;
+      gap:28px;
+    }
+    .contact-layout > div:first-child{
+      transform:none;
+    }
   }
 
   @media (max-width:760px){
@@ -973,7 +995,40 @@
     .contact-layout{grid-template-columns:1fr;gap:28px;}
     .contact-layout > div:first-child{transform:none;}
     .contact h2{font-size:clamp(30px,9vw,42px);}
+    .hero-actions{
+      flex-wrap:nowrap;
+      gap:10px;
+    }
+    .hero-actions .btn{
+      flex:1 1 0;
+      justify-content:center;
+      padding:13px 12px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .hero-stack{
+      flex-wrap:nowrap;
+      gap:24px;
+      justify-content:space-between;
+    }
+    .stack-item{
+      min-width:0;
+    }
+    .stack-item strong{
+      font-size:24px;
+    }
+    .stack-item:last-child strong{
+      font-size:18px;
+      white-space:nowrap;
+    }
+    .stack-item .label{
+      font-size:12px;
+    }
     .contact-card{padding:13px 14px;}
+    .contact{
+      margin:0 0 4vw;
+      padding:42px 6vw 44px;
+    }
   }
 
   /* reduced motion */
@@ -1026,7 +1081,7 @@
         <span class="desktop-title-line">Web <em class="grad-text">Full-Stack</em></span>
         <em class="grad-text mobile-title-line">Full-Stack</em>
       </h1>
-      <p class="lead">Je conçois, déploie et optimise des applications de gestion fiables — du back-end Laravel aux interfaces utiles au quotidien.</p>
+      <p class="lead">Je conçois, déploie et optimise des applications de gestion fiables, du back-end Laravel aux interfaces utiles au quotidien.</p>
 
       <div class="hero-actions">
         <a href="captureportfolio/CV_Cedric_ABIONAN_2026.pdf" download class="btn btn-primary">
@@ -1349,7 +1404,7 @@
 
   <div class="process-track reveal-stagger">
     <div class="process-row">
-      <span class="hash">Juillet 2023 — aujourd'hui</span>
+      <span class="hash">Juillet 2023 à aujourd'hui</span>
       <h3>BRELSOFT TECHNOLOGIES</h3>
       <p class="role">Développeur web full-stack</p>
       <ul>
@@ -1364,7 +1419,7 @@
       </button>
     </div>
     <div class="process-row">
-      <span class="hash">21 avril — 21 juillet 2023</span>
+      <span class="hash">21 avril à 21 juillet 2023</span>
       <h3>JSCOM Bénin</h3>
       <p class="role">Stage en développement web</p>
       <ul>
@@ -1373,7 +1428,7 @@
       </ul>
     </div>
     <div class="process-row">
-      <span class="hash">Août — septembre 2022</span>
+      <span class="hash">Août à septembre 2022</span>
       <h3>Mairie de Cotonou</h3>
       <p class="role">Stage en développement web</p>
       <ul>
@@ -1388,7 +1443,7 @@
   <div class="experience-modal-inner">
     <div class="experience-modal-head">
       <div>
-        <span class="hash">Juillet 2023 — aujourd'hui</span>
+        <span class="hash">Juillet 2023 à aujourd'hui</span>
         <h3 id="brelssoft-modal-title">BRELSOFT Technologies</h3>
         <p class="role">Développeur web full-stack</p>
       </div>
